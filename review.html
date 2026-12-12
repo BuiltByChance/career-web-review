@@ -1,0 +1,1481 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>逆向求职与 Web 开发 · 复习手册</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#172e28;--muted:#586e66;--green:#11634c;--edge:#dce5df;--paper:#fbfcf9;--mint:#e5f2e9;--amber:#a55119}
+html{scroll-padding-top:88px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.88 "Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:.22em}a:hover{text-decoration:underline}
+button,select{font:inherit;color:var(--green);border:0;background:none;cursor:pointer}button:disabled{opacity:.4;cursor:default}
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,.table:focus-visible{outline:3px solid #da8b43;outline-offset:3px}
+[hidden]{display:none!important}
+header{border-bottom:1px solid var(--edge);position:sticky;top:0;z-index:4;background:rgba(251,252,249,.98)}
+.bar,.shell{max-width:1192px;padding:0 42px;margin:auto}
+.bar,.brand,.buttons,.actions,.section-title,.pager,.numbers,.qmeta,.filter,#stepper,.quiznav{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.bar{height:74px}
+.brand,.buttons a,nav a,.catalog a,.actions a,.pager a,.quiznav,.numbers a,.primary,.secondary,.qmeta a{text-decoration:none}
+.brand{font-size:19px;font-weight:700;color:var(--ink);gap:11px}
+.brand span{border-left:1px solid #c5d3cb;line-height:1.1;padding-left:12px;color:var(--muted);font-size:15px;font-weight:400}
+.buttons{font-size:14px;gap:20px}
+.buttons a{background:var(--mint);border-radius:7px;padding:5px 15px}
+.buttons b{font:600 13px Consolas,monospace;margin-left:6px}
+#mobile{display:none}
+.shell{display:grid;grid-template-columns:212px minmax(0,1fr);gap:62px;align-items:start;padding-top:38px}
+aside{position:sticky;top:108px;max-height:calc(100vh - 118px);overflow:auto}
+nav a{display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:8px;margin:0 0 5px;color:#405449;font-size:15px}
+nav a span,em,.eyebrow,.numbers,.qmeta{font-variant-numeric:tabular-nums}
+nav a span{font:14px/1.5 Consolas,monospace;color:#6e8077;width:21px}
+nav a:hover,nav a[aria-current]{color:#13533f;background:var(--mint);text-decoration:none}
+nav a[aria-current],nav a[aria-current] span{font-weight:700;color:#185840}
+.meter{border-top:1px solid var(--edge);margin:23px 9px 0;padding-top:18px}
+.quiznav{font-weight:650}
+progress{display:block;margin:14px 0 8px;width:100%;height:6px;appearance:none;border:0;background:#dfe9e2;border-radius:4px;overflow:hidden}
+progress::-webkit-progress-bar{background:#dfe9e2}
+progress::-webkit-progress-value{background:#268268}
+progress::-moz-progress-bar{background:#268268}
+.numbers{font-size:13px}.numbers a{color:var(--amber)}
+.meter small,.quiet,.section-title span,.catalog small,.qmeta,footer{color:var(--muted);font-size:14px}
+.meter small{display:block;margin-top:12px;font-size:12px}
+main{min-width:0}
+.page{overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.45;letter-spacing:-.02em;font-weight:720}
+h1{font-size:clamp(26px,3vw,36px);margin:12px 0 22px}
+h2{font-size:24px;margin:43px 0 17px;padding-top:20px;border-top:1px solid var(--edge)}
+h3{font-size:19px;margin:26px 0 10px}
+p{margin:12px 0 18px}
+ul,ol{padding-left:1.55em}li{padding-left:.25em;margin:8px 0}li::marker{color:var(--green);font-weight:600}
+strong{font-weight:650}
+.eyebrow{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:.07em;color:var(--green);font-size:14px}
+.eyebrow i{display:block;background:#d88042;width:19px;height:3px}
+.cover{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;background:#e4f1e9;padding:34px 40px}
+.cover h1{font-size:clamp(36px,4vw,48px);line-height:1.19;letter-spacing:-.025em;margin:17px 0}
+.cover p{font-size:16px;margin:10px 0 24px;color:#38584b}
+.diagram{position:absolute;right:4.3%;top:50%;transform:translateY(-50%);width:33%;z-index:-1;color:#18674e}
+.actions{justify-content:flex-start;gap:12px;flex-wrap:wrap}
+.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;background:#145c48;color:#fff;padding:10px 20px;border-radius:8px;min-height:44px;font-size:15px;font-weight:600;line-height:1.5}
+.secondary{background:white;border:1px solid #c3d9ce;color:var(--green)}
+.primary:hover,.secondary:hover{background:#0d4536;color:white;text-decoration:none}
+.section-title{margin:30px 0 13px}
+.section-title h2,.card h2{border:0;padding:0;margin:0}
+.catalog{border-top:1px solid #cbdad0}
+.catalog a{display:grid;grid-template-columns:42px minmax(0,1fr) 22px;gap:14px;align-items:center;border-bottom:1px solid var(--edge);padding:17px 10px 17px 4px;color:var(--ink)}
+.catalog a:hover{text-decoration:none;background:#eff6f0}.catalog strong{display:block;font-size:18px;line-height:1.55}
+.catalog small{display:block;margin-top:3px}.catalog em{font:19px Consolas,monospace;color:#43806b}
+.catalog b{font-size:21px;font-weight:400;color:#52806d}
+.table{max-width:100%;overflow:auto;border:1px solid #d5dfd8;border-radius:9px;margin:18px 0 23px}
+table{border-collapse:collapse;background:white;font-size:15px;line-height:1.78;width:100%}
+td,th{vertical-align:top;padding:12px 15px;border-bottom:1px solid #e2e9e4;text-align:left}
+tr:last-child td{border:0}
+th{background:#e9f3ec;color:#164936;font-weight:650}
+td:first-child,th:first-child{min-width:88px}
+td:nth-child(2){min-width:72px}
+code{font: .9em/1.65 Consolas,"Courier New",monospace;color:#175d48;background:#eaf2ec;padding:.13em .28em;border-radius:4px}
+pre{border-radius:9px;background:#172e2a;padding:18px 22px;overflow:auto;max-width:100%;line-height:1.6}
+pre code{color:#e6f4eb;white-space:pre;background:none;padding:0;font-size:14px;tab-size:2}
+blockquote,.flow,#answer{padding:15px 20px;background:#edf4ee;border-left:3px solid #579477;margin:20px 0;color:#284e41}
+blockquote p{margin:0}
+.flow{display:grid;gap:10px}
+.flow div{display:grid;grid-template-columns:95px auto;gap:10px;position:relative}
+.flow b{color:var(--green)}.flow span:before{content:'→ ';color:#a75b21}
+details{padding:15px 20px;background:#fff;border:1px solid #d7e2db;border-radius:10px;margin:20px 0}
+summary{cursor:pointer;font-weight:600;color:var(--green)}
+.pager,footer{padding:22px 0;border-top:1px solid var(--edge);margin:36px 0 0}
+footer{font-size:13px;padding-bottom:42px;margin-top:18px}
+.filter{margin:22px 0;font-size:15px;flex-wrap:wrap}
+select{border-radius:6px;background:white;padding:6px 10px;border:1px solid #bdcfc6;max-width:100%}
+.card{background:white;border:1px solid #d1dfd6;border-radius:14px;padding:32px}
+.card h2{margin:28px 0 32px;line-height:1.6;font-size:22px}
+.qmeta{flex-wrap:wrap;gap:6px}
+#answer{margin:0 0 21px}
+#stepper{margin:16px 0}
+#clear{border-bottom:1px solid #bdcfc6;padding:0}
+@media(max-width:1060px){
+ .shell{grid-template-columns:192px minmax(0,1fr);gap:34px}.shell,.bar{padding-left:26px;padding-right:26px}
+ .cover{padding:28px}.diagram{width:29%;right:3%}.cover p{max-width:66%}
+}
+@media(max-width:800px){
+ .bar{height:62px}.shell,.bar{padding-left:20px;padding-right:20px}
+ .shell{display:block;padding-top:22px}
+ aside{display:none}aside.open{display:block;position:fixed;top:62px;left:0;width:100%;padding:14px 20px 24px;max-height:calc(100vh - 62px);z-index:3;background:var(--paper);border-bottom:1px solid var(--edge);box-shadow:0 20px 30px #18493b18}
+ #mobile{display:inline-block}#print{display:none}
+ .buttons{gap:8px}.brand span{font-size:14px}
+}
+@media(max-width:600px){
+ body{font-size:16px;line-height:1.8}
+ .bar,.shell{padding-left:16px;padding-right:16px}
+ .brand{gap:8px;font-size:17px}.brand span{display:none}
+ .buttons a{padding:5px 10px}.buttons b{margin-left:2px}
+ .cover{padding:24px 20px}.cover h1{font-size:34px}.cover p{max-width:100%;font-size:15px}
+ .diagram{width:30%;top:30%}
+ .catalog a{grid-template-columns:24px auto 16px;gap:10px;padding-right:2px}.catalog strong{font-size:16px}
+ .catalog em{font-size:16px}.catalog small,.section-title span,.qmeta{font-size:13px}
+ h2{font-size:21px}h3{font-size:18px}
+ td,th{padding:10px;font-size:14px}table{min-width:0}
+ table.compact,.compact tbody,.compact tr{display:block}
+ .compact thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .compact tr{border-top:1px solid var(--edge);padding:11px 14px}
+ .compact tr:first-child{border:0}
+ .compact tr:nth-child(odd){background:#f1f7f2}
+ .compact td{display:block;border:0;padding:5px 0;text-align:left!important}
+ .compact td:before{content:attr(data-label);display:block;font-size:12px;color:var(--green);font-weight:600}
+ .compact td:first-child{font-size:16px;font-weight:650}
+ .card{padding:18px}.card h2{font-size:20px}
+ .primary,.secondary{padding:9px 15px;font-size:14px}
+ blockquote,.flow,#answer,pre,details{padding:12px 15px}
+ .pager{font-size:14px}
+}
+@media(max-width:360px){.diagram{display:none}.cover h1{font-size:32px}.primary,.secondary{padding:9px 10px}}
+@media print{
+ @page{margin:15mm}
+ body{background:white;color:#111;font-size:10.5pt;line-height:1.55}
+ .lab,header,aside,#quiz,.pager,.actions,.quizlink,footer,.diagram{display:none!important}
+ .shell,article[hidden]{display:block!important;margin:0;padding:0;width:auto}
+ article:not(#p0){break-before:page}
+ .cover{padding:0}h1{font-size:22pt}h2{font-size:16pt;margin:19px 0 8px;padding:0}h3{font-size:13pt}
+ h1,h2,h3,summary{break-after:avoid}
+ table,pre,td,th{font-size:9pt;min-width:0}td,th{padding:5px}
+ pre,pre code,code{font-size:9pt;white-space:pre-wrap;overflow-wrap:anywhere;color:#111;background:#fff}
+ .table,pre{overflow:visible}tr,.catalog a{break-inside:avoid}details{padding:0;border:0}
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="#p0"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#165847"/><path d="M6 8h5q5 0 5 4 0-4 5-4h5v15h-5q-5 0-5 3 0-3-5-3H6zM16 12v14" stroke="#f1faed" stroke-width="1.5"/></svg>职业包<span>复习手册</span></a>
+<div class="buttons"><button id="mobile" aria-controls="sidebar" aria-expanded="false">目录</button><button id="print">打印全册</button><a href="#quiz">自测 <b id="smallcount">0/25</b></a></div>
+</div></header>
+<div class="shell">
+<aside id="sidebar">
+<nav aria-label="章节导航"><a href="#p0" data-target="p0"><span>◎</span>学习总览</a><a href="#p1" data-target="p1"><span>01</span>逆向求职</a><a href="#p2" data-target="p2"><span>02</span>浏览器与服务器</a><a href="#p3" data-target="p3"><span>03</span>网页的三种分工</a><a href="#p4" data-target="p4"><span>04</span>前后端交互</a><a href="#p5" data-target="p5"><span>05</span>单体架构</a><a href="#p6" data-target="p6"><span>06</span>七天综合练习</a></nav>
+<div class="meter"><a class="quiznav" href="#quiz">闭卷自测 <b>↗</b></a><progress id="passed" value="0" max="25"></progress>
+<div class="numbers"><span id="mastered"></span><a href="#quiz-again" id="againcount"></a></div><small id="persistence">进度保存在本机浏览器</small></div>
+</aside>
+<main>
+<noscript><p>请启用浏览器的 JavaScript 以切换章节和练习。</p></noscript>
+<article id="p0" class="page" ><section class="cover">
+<div class="eyebrow"><i></i> 职业包　/　复习手册</div>
+<h1>逆向求职与<br>Web 开发</h1>
+<p>从一条招聘要求出发，讲清一次点击背后的事。</p>
+<div class="actions"><a class="primary" href="#p1">开始阅读　→</a><a href="#quiz" class="secondary">闭卷自测</a></div>
+<svg class="diagram" viewBox="0 0 280 226" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+<defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r=".95" fill="#b1d7c5" stroke="none"/></pattern></defs>
+<rect x="0" y="0" width="280" height="226" fill="url(#dots)" stroke="none"/>
+<g transform="translate(18,28)">
+ <rect width="138" height="98" rx="8" fill="#fafff8"/><path d="M0 21H138"/><path d="M13 10h3m5 0h3m5 0h3" stroke-width="3" stroke-linecap="round"/>
+ <path d="m34 43-14 13 14 13m42-26 14 13-14 13M61 37 48 76" stroke-width="3"/>
+</g>
+<path d="M67 126v34q0 13 13 13h48m-10-9 11 9-11 9M156 78h50q16 0 16 14v19m-8-11 8 12 8-12" stroke-width="2.5"/>
+<g transform="translate(150,127)">
+<rect width="106" height="30" rx="5" fill="#fafcf5"/><rect y="38" width="106" height="30" rx="5" fill="#fafcf5"/>
+<path d="M12 15h32M12 53h32" stroke-width="3"/><g fill="#e38b49" stroke="none"><circle cx="88" cy="15" r="4.5"/><circle cx="88" cy="53" r="4.5"/></g>
+</g></svg></section><div class="section-title"><h2>学习路线</h2><span>8 条视频　·　2 小时 53 分</span></div><div class="catalog"><a href="#p1"><em>01</em><div><strong>把职位描述改写成本周任务</strong><small>六个招聘样本 · 简历与模拟面试</small></div><b>↗</b></a><a href="#p2"><em>02</em><div><strong>为什么我能打开，同学却看不到？</strong><small>C/S 与 B/S · 本地文件实验</small></div><b>↗</b></a><a href="#p3"><em>03</em><div><strong>标题没变色，按钮没反应</strong><small>HTML、CSS、JavaScript · 待办清单</small></div><b>↗</b></a><a href="#p4"><em>04</em><div><strong>登录后，谁知道我看过什么？</strong><small>HTTP · 接口约定 · 数据库</small></div><b>↗</b></a><a href="#p5"><em>05</em><div><strong>商品名在哪一步进入 HTML？</strong><small>PHP 模板 · 单体部署 · 模块拆分</small></div><b>↗</b></a><a href="#p6"><em>06</em><div><strong>设计一份能跨设备同步的清单</strong><small>七天复习表 · 验收场景 · 面试追问</small></div><b>↗</b></a></div><h2>怎样复习</h2>
+<ul>
+<li><strong>第一次学</strong>　先读第 01 章选一项能力，依次完成第 02–05 章的推演，最后拿第 06 章检验。没有求职目标也可以从第 02 章开始。</li>
+<li><strong>面试前 15 分钟</strong>　用 5 分钟口述一条岗位要求和项目证据，用 5 分钟默画请求往返，再用 5 分钟解释勾选、保存与跨设备同步的区别。</li>
+<li><strong>隔天复测</strong>　先不翻原文，重答前一天需要提示的题。答错时记下当时的判断、漏看的证据，以及换一个条件后答案是否改变。</li>
+</ul>
+<h2>原片回看索引</h2>
+<p>时间码采用各视频内的 <code>分:秒</code>，时长按秒四舍五入。章节按知识点重组，前面的 01–06 是笔记目录号，表中的 002–006 是视频原编号。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>视频</th>
+<th style="text-align:right">时长</th>
+<th>适合暂停思考的位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>从 BOSS 直聘反推学习路线的“逆向求职法”</td>
+<td style="text-align:right">56:26</td>
+<td>21:21 核对岗位冲突，30:08 框架要求，40:28 项目描述，48:20 面试</td>
+</tr>
+<tr>
+<td>Web 开发通识课 · 宣传片</td>
+<td style="text-align:right">01:33</td>
+<td>00:10 方向困惑，00:51 演进路线预告</td>
+</tr>
+<tr>
+<td>Web 开发通识课 · 介绍</td>
+<td style="text-align:right">10:11</td>
+<td>01:41 为什么出现新技术，03:22 JSP 和 Spring，08:12 技术索引</td>
+</tr>
+<tr>
+<td>002 · B/S 架构软件与 Web 开发的初步认识</td>
+<td style="text-align:right">12:32</td>
+<td>02:37 专用客户端，04:36 浏览器，09:38 本地 HTML</td>
+</tr>
+<tr>
+<td>003 · HTML、CSS、JS 的初步认识</td>
+<td style="text-align:right">20:14</td>
+<td>06:23 标题，11:50 样式文件，17:14 脚本执行时机</td>
+</tr>
+<tr>
+<td>004 · HTML、CSS、JS 案例演示</td>
+<td style="text-align:right">05:08</td>
+<td>01:34 勾选，01:43 清空，02:03 保存和重绘</td>
+</tr>
+<tr>
+<td>005 · 前后端交互的初步认识</td>
+<td style="text-align:right">20:38</td>
+<td>03:45 请求，09:10 数据库，16:42 接口，19:35 余额</td>
+</tr>
+<tr>
+<td>006 · 单体架构应用</td>
+<td style="text-align:right">46:14</td>
+<td>17:00 商品查询，31:15 色块循环，37:45 直播模块，45:15 扩容</td>
+</tr>
+</tbody>
+</table></div>
+<h2>来源与范围</h2>
+<p>依据讲师 Frank（视频水印 <code>Micro_Frank</code>）的以上八条视频整理，结合配套中文字幕与关键画面核对。Web 部分覆盖宣传片、介绍和 002–006 试看内容，后续课程仅按片中预告提及。招聘案例来自视频录制时的页面，实际条件与日期请核对相应招聘公告。</p>
+<p>这是一份独立整理的中文学习笔记。文件名排查、清单计数和色块变化取自课堂画面，复习清单代码、接口示例与综合练习为辅助理解而编写。仓库不含原视频、字幕、课件或截图。</p>
+</article><article id="p1" class="page" hidden><div class="eyebrow"><i></i> 第 01 章　/　逆向求职</div><h1>逆向求职法，从岗位说明反推学习计划</h1>
+<p><strong>学习目标</strong>　拿到一则职位描述（JD）后，能判断自己能否投递、说清入职后要做什么、选出本周最该补的能力，并用项目和面试表现检验学习效果。</p>
+<blockquote>
+<p>回看《从 BOSS 直聘反推学习路线的“逆向求职法”》，全长 56:26。六个岗位样本来自视频里的 2025 年页面。招聘条件、批次和截止日期会变化，投递前请核对当期公告。</p>
+</blockquote>
+<h2>把「该学什么」改写成五个问题</h2>
+<p>开场 <code>00:40</code> 把求职分成五个阶段。先检查表格最右一列，找到自己还缺的材料，再回到对应的问题。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>要回答的问题</th>
+<th>复习结束时能拿出的东西</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>定位</td>
+<td>我愿意反复处理哪一类问题？</td>
+<td>一个目标岗位和选择它的理由</td>
+</tr>
+<tr>
+<td>能力</td>
+<td>这个岗位反复考查什么？我已经能做什么？</td>
+<td>技能差距表、能演示的项目</td>
+</tr>
+<tr>
+<td>投递</td>
+<td>什么人可以投？什么时间投？怎样让人看到我的贡献？</td>
+<td>投递日历、针对岗位调整过的简历</td>
+</tr>
+<tr>
+<td>笔试面试</td>
+<td>限时能做出来吗？追问两层还能解释吗？</td>
+<td>错题记录、项目讲解、模拟面试反馈</td>
+</tr>
+<tr>
+<td>选择</td>
+<td>哪一份工作能让我持续做想做的事？</td>
+<td>录用条件对照表和仍需确认的问题</td>
+</tr>
+</tbody>
+</table></div>
+<h3>先试一小件事，再选方向　<code>02:22–15:14</code></h3>
+<p>开发岗可细分为前端、后端、移动端、全栈。还有算法、测试、运维、数据库管理、网络工程，以及产品、技术支持、数据分析等方向。云计算、物联网、AI 描述的领域里可以同时存在多种岗位。只说「我想做 AI」还不够具体。</p>
+<p>以同一个博客为例，试着挑一项愿意继续做的任务。</p>
+<ul>
+<li><strong>前端</strong>　设计文章列表，处理加载中、无结果和请求失败三种界面。</li>
+<li><strong>后端</strong>　接收搜索条件，从数据库取出匹配文章，返回分页结果。</li>
+<li><strong>测试</strong>　写出搜索为空、翻到最后一页、接口超时等场景的预期结果。</li>
+<li><strong>数据分析</strong>　从匿名示例数据里找出最常搜却没有结果的词，提出改进建议。</li>
+</ul>
+<p>做完再记录「独立完成了哪一步、哪一步要查资料、遇到麻烦还想不想继续」。盘点语言、数据结构与算法、操作系统、计算机网络的基础。职业测评可以帮助提问，实际任务能让你看到自己的偏好。</p>
+<h2>读懂 JD，先看限制，再看任务</h2>
+<h3>一张表怎样填　<code>07:22–12:12</code> · <code>15:25–18:54</code> · <code>19:47–22:30</code></h3>
+<ol>
+<li><strong>限定范围。</strong> 先写清城市、岗位和招聘类型，如「上海、前端开发、暑期实习」。在 BOSS 直聘、拉勾等平台找岗位，再看企业校招官网。把实习、应届、不同年限的社招分开记录。资深岗位可用于了解发展方向。</li>
+<li><strong>核对资格。</strong> 记录原始链接、查看日期、工作地点、毕业时间范围、学历、经验、到岗要求和截止日。摘要和正文冲突时，标成「待确认」，查最新公告或询问招聘方。</li>
+<li><strong>圈出动词。</strong> 「维护后台组件」指向可复用的界面，「优化服务性能」要求能定位并验证瓶颈。遇到陌生名词先查它在这项工作里解决什么问题。</li>
+<li><strong>保留限定词。</strong> 「至少一种」「熟练掌握」「了解」「优先」分别对应选择范围、熟练度和优先级。先读完整段，再拆成条目。</li>
+<li><strong>横向比较。</strong> 看多家同类岗位，把反复出现的必备能力排在前面，再补目标团队的特定要求。定期更新样本，技术社区和开发者大会可帮助理解新词，具体投递条件仍回到岗位原文。</li>
+</ol>
+<h3>六个画面，六种读法</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>回看</th>
+<th>课中样本</th>
+<th>从页面能推导出的判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>09:28</code></td>
+<td>上海图像算法岗涉及数据预处理、模型优化和手机成像落地，有学历与经验要求</td>
+<td>区分具体岗位和整个行业。这个资深岗位的条件不能推及所有 AI 岗</td>
+</tr>
+<tr>
+<td><code>21:21</code></td>
+<td>Java 岗的列表卡写「大专、1–3 年」，正文却写「本科及以上、3 年以上」</td>
+<td>资格要核实。技术上可以另记 Java 并发、Spring MVC、MyBatis、SQL 等学习线索</td>
+</tr>
+<tr>
+<td><code>22:06</code></td>
+<td>前端社招把 React、Vue 等列为可选框架，要求至少会一种，另列组件化等优先项</td>
+<td>选一种深入，练到能解释原理。无需按出现顺序学完每个框架</td>
+</tr>
+<tr>
+<td><code>30:08</code></td>
+<td>哔哩哔哩前端实习岗先写至少一种框架，又单列 Vue 及其生态，还列出毕业区间</td>
+<td>只会 React 尚有明确差距。先核对届别，再决定是否重点补 Vue</td>
+</tr>
+<tr>
+<td><code>35:55</code></td>
+<td>阿里云前端校招提到 Web 标准、可访问性、工程化和算法，相关权威竞赛获奖在加分栏</td>
+<td>保留相关成果，同时准备基础和项目。讲者对竞赛价值的评价有个人倾向</td>
+</tr>
+<tr>
+<td><code>38:32</code></td>
+<td>字节跳动后端实习岗列出多种语言，要求精通至少一门，还涉及操作系统、存储与缓存</td>
+<td>选择能深入讲解的一门语言，再用真实任务检验基础知识</td>
+</tr>
+</tbody>
+</table></div>
+<h2>把要求变成可演示的能力　<code>22:44–28:11</code></h2>
+<p>讲者建议长期练一门语言、数据结构与算法，补齐操作系统、网络、数据库和 Linux。练习可以从课程设计、个人博客或在线工具起步，再考虑参与开源。判断一项能力是否掌握，可以依次尝试<strong>独立实现、解释取舍、处理异常、展示结果</strong>。</p>
+<p>下面是根据视频岗位设计的练习。沿用博客搜索功能，任选一个方向先做完一行。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>岗位要求</th>
+<th>练习任务</th>
+<th>验收时现场演示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>前端组件化</td>
+<td>把文章卡片从列表中拆出来，约定输入数据与点击行为</td>
+<td>搜索页和收藏页复用同一组件，换数据无需复制代码</td>
+</tr>
+<tr>
+<td>Web 标准与可访问性</td>
+<td>给搜索框加可识别的标签，使用原生按钮</td>
+<td>全程只用键盘，能移动焦点、提交搜索并读懂结果提示</td>
+</tr>
+<tr>
+<td>后端接口与数据库</td>
+<td>实现按关键词分页查询，明确排序规则和参数范围</td>
+<td>展示正常、无结果和非法页码三种请求与返回，并解释查询条件</td>
+</tr>
+<tr>
+<td>数据结构与算法</td>
+<td>对搜索结果按文章编号去重，保留首次出现的顺序</td>
+<td>用空列表、重复编号和无重复三组输入验证，解释时间和空间代价</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>本周学习卡</strong>　把目标岗位、原文要求、当前能力、缺口、本周任务和验收方法填入<a href="#p6">第 06 章的个人模板</a>，约好复测日期。</p>
+<h2>把准备工作放上日历</h2>
+<h3>实习与校招　<code>28:11–39:07</code> · <code>41:45–45:55</code></h3>
+<p>讲者以国内互联网校招为例，把毕业前一年的 <strong>6–8 月</strong>列为提前批、<strong>8–10 月</strong>列为秋招正式批，<strong>11 月至次年 1 月</strong>关注补录，毕业当年 <strong>2–5 月</strong>关注春招。用这些月份提醒自己提前查看，具体开放时间和名额由各家决定。</p>
+<p>实习可更早关注。结合企业官网、招聘公众号、学校就业网与宣讲会、学长学姐内推、招聘平台查找机会。每次投递都记下「职位链接、截止日、简历版本、进度、下一步」。实习前问清实际任务、带教方式和转正安排，判断工作内容与目标方向是否一致。</p>
+<h3>简历如何体现匹配度　<code>39:07–41:45</code></h3>
+<p>准备一份经历底稿，按岗位调整先后顺序和篇幅。保留有效联系方式、教育背景、能经受追问的技能、项目与真实实习贡献。没有实习时，可以展示自己做过的课程实验、个人工具或技术文章。</p>
+<p>用 <strong>STAR</strong> 整理一段项目经历。下面是写法示例，使用前要替换为自己实际做过并能验证的内容。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>要素</th>
+<th>博客搜索示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S · 情境</td>
+<td>连续搜索两个词时，较早发出的请求偶尔更晚返回，页面显示旧结果</td>
+</tr>
+<tr>
+<td>T · 任务</td>
+<td>让列表始终对应用户最后一次提交的关键词</td>
+</tr>
+<tr>
+<td>A · 行动</td>
+<td>为请求编号，只有最新编号的响应可以更新列表与加载状态</td>
+</tr>
+<tr>
+<td>R · 结果</td>
+<td>人为延迟第一次响应，分别测试先发先回和后发先回，两种顺序都显示最后一次搜索的结果</td>
+</tr>
+</tbody>
+</table></div>
+<p>数字要能交代测量条件和前后基准。没有可靠数据时，写出复现步骤和通过的测试，同样能让人判断你做了什么。</p>
+<h2>用笔试和面试找出下一轮缺口　<code>45:55–50:06</code></h2>
+<ul>
+<li><strong>笔试。</strong> 看目标岗位的公开样题或牛客等平台的往年题，区分基础选择题和编程题。限时做一次，把失分归为概念不清、思路错误、实现出错、边界遗漏或超时。针对薄弱项练习后，换一道同类题复测。</li>
+<li><strong>技术面。</strong> 准备 1–2 分钟介绍，突出最相关的项目和个人贡献。逐条追问简历里的技术词，复习网络、操作系统、数据库和设计模式。练习在白板或编辑器里边解释边写代码。</li>
+<li><strong>模拟追问。</strong> 接上面的搜索案例。旧请求虽然不能更新列表，能否错误地关闭加载提示？若最新请求失败，应展示什么？能否用一次可重复的测试证明修复有效？</li>
+<li><strong>双向了解。</strong> 练习回答选择公司的原因、职业规划和优缺点，也向面试官了解新人第一项任务、代码评审和反馈方式。请同学或有经验的前辈模拟一轮，记录回答里缺少证据的地方。</li>
+</ul>
+<h2>比较录用条件，准备入职　<code>50:06–52:56</code></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>比较维度</th>
+<th>需要弄清的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>薪酬福利</td>
+<td>哪些是固定收入？奖金、期权和福利有什么条件？</td>
+</tr>
+<tr>
+<td>团队与发展</td>
+<td>新人负责哪个模块？谁指导？能否参与需求、开发、上线和复盘？</td>
+</tr>
+<tr>
+<td>岗位匹配</td>
+<td>一周最常做的任务是什么？能积累下一步想要的经验吗？</td>
+</tr>
+<tr>
+<td>城市与生活</td>
+<td>工作地点、租住成本、通勤时间和长期生活意愿是否匹配？</td>
+</tr>
+</tbody>
+</table></div>
+<p>先写下自己的硬性限制，再比较最重视的两三项。未确认的信息单独列出，签署三方协议前逐项阅读权利和义务。入职前了解团队技术栈，实习中带着复现步骤和已尝试的方法提问，每周记下一项自己能独立完成的新任务。</p>
+<h3>补充讨论 · AI 与岗位变化　<code>53:07–56:24</code></h3>
+<p>讲者根据当时经验，谈到公司代码使用规定、跨模块信息不全、生成后返工等限制，也举了补全代码、设计测试用例、启发算法思路的用途。关于未来就业的预测属于个人判断。学习时试着关掉助手，再问自己能否解释方案、指出边界、独立验证结果。在工作中按团队规定处理代码与数据。</p>
+<h2>闭卷自测</h2><a href="#quiz-1" class="quizlink">逐题练习并记录进度 →</a>
+<ol>
+<li>一份 3–5 年经验的岗位列了十项技术，能直接拿来当实习准备清单吗？</li>
+<li>把“React、Vue 等至少一种”和“至少一种，另需熟悉 Vue 生态”放在一起看。只会 React 分别满足哪一条？</li>
+<li>招聘卡片和岗位正文的学历要求不一致，下一步做什么？</li>
+<li>没有商业项目和性能数据，怎样写出一条能被追问的项目经历？</li>
+<li>搜索示例中，只防止旧响应覆盖列表就足够了吗？设计一个测试。</li>
+<li>两个岗位一个月薪高、一个更贴近目标方向，还要补问哪些信息？</li>
+</ol>
+<details>
+<summary>展开参考答案与回看位置</summary>
+<ol>
+<li>按实习、校招和社招分别比较。不能直接照搬。优先选符合自己身份的同类岗位，提炼共性，再把资深要求放入长期计划。回看 <code>20:23</code>。</li>
+<li>前者允许选一种，需继续核对熟练度和原理要求。后者另列 Vue 生态，仅凭 React 经验不能证明已满足。回看 <code>22:06</code>、<code>30:08</code>。</li>
+<li>记录冲突并查最新官方页面或向招聘方确认。资格暂时待定，技术要求仍可用于学习。回看 <code>21:21</code>。</li>
+<li>用真实课程设计或个人作品写清情境、个人任务、具体行动和可重现的结果。准备演示与失败用例。回看 <code>40:28</code>。</li>
+<li>还要检查加载和错误状态。先发 A 再发 B，让 A 在 B 等待时失败。此时界面应继续等待 B，不应弹出 A 的错误或提前结束加载。对应本章 STAR 练习。</li>
+<li>区分固定与附条件收入，问清实际职责、指导机会和发展空间，加入地点与生活成本，再按个人优先级比较。回看 <code>50:29</code>。</li>
+</ol>
+</details><div class="pager"><a href="#p0">← 学习总览</a><a href="#p2">浏览器与服务器 →</a></div></article><article id="p2" class="page" hidden><div class="eyebrow"><i></i> 第 02 章　/　浏览器与服务器</div><h1>浏览器怎样成为客户端</h1>
+<p><strong>学习目标</strong>　能画出打开网站的一次往返，解释网站更新、断网和本地文件这三种现象，并说明一次产品改动会落到谁的工作里。</p>
+<blockquote>
+<p>一台电脑可以同时有聊天客户端和浏览器。用两者看同一个账号的消息时，换掉的是入口，服务器仍然要知道该返回谁的数据。</p>
+</blockquote>
+<h2>先找到技术出现前的麻烦</h2>
+<p>《宣传片》00:10–01:02 抛出选方向和技术更替的困惑。《介绍》01:41–03:45 以 JSP 和 Spring 为例，建议先问以前怎么做、哪里不方便，再看新工具解决了什么。08:12 起展示的技术索引可以用来查位置。看到没学过的词，先把它放到一条工作流程里。</p>
+<p>拿班级通知做一次推演。最初，老师把一个 HTML 文件发到群里，每人保存一份。教室从 201 改为 302 后，老师重新发文件，仍然有同学打开旧副本。现在把通知放在一个固定网址上，群里只发链接。老师在站点更新一次，学生再访问时就有机会拿到新版本。<strong>版本分发的问题缓解了，但又要处理服务可用性和旧缓存。</strong> 这是本笔记对课程方法的应用。</p>
+<h2>从 QQ 登录到打开视频首页</h2>
+<p>回看 <strong>002 · 02:37–04:36</strong> 的专用客户端，再看 <strong>04:36–06:55</strong> 的浏览器示意图。这里按课堂习惯把专用客户端叫作 C/S，把浏览器入口叫作 B/S。广义的客户端／服务器模型也包含 B/S，浏览器本身就在扮演客户端。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>观察项</th>
+<th>专用客户端 C/S</th>
+<th>浏览器／服务器 B/S</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用户从哪里进</td>
+<td>启动已装好的聊天软件</td>
+<td>用通用浏览器打开站点地址</td>
+</tr>
+<tr>
+<td>发出什么</td>
+<td>例如提交登录请求、请求消息列表</td>
+<td>先请求页面，随后可能再取图片、脚本、列表数据</td>
+</tr>
+<tr>
+<td>用户端谁来处理</td>
+<td>该应用的客户端程序</td>
+<td>浏览器和页面内运行的代码</td>
+</tr>
+<tr>
+<td>界面发新版</td>
+<td>可能通过安装包或自动更新分发</td>
+<td>站点发布新资源，浏览器按缓存规则重新获取</td>
+</tr>
+<tr>
+<td>用什么标准选</td>
+<td>关注设备能力、系统集成、离线体验</td>
+<td>关注访问门槛、发布速度、浏览器兼容性</td>
+</tr>
+</tbody>
+</table></div>
+<p>复述时不要只说“输入网址，然后页面出现”。把它拆成能观察的步骤。</p>
+<pre><code class="language-text">① 浏览器  ── 请求首页 ────────────→ 站点
+② 浏览器  ←─ 返回 HTML ─────────── 站点
+③ 浏览器  ── 按引用请求样式、脚本等 → 站点或资源服务
+④ 浏览器  ←─ 返回相应资源 ───────── 资源服务
+⑤ 解析、布局、绘制，按需请求个性化数据
+</code></pre>
+<p>这是一次典型加载的简图。浏览器可以边解析边请求，部分资源也可以命中缓存。第二步拿到的 HTML 可能已含视频标题，也可能只给出一个等后续填充的容器。<strong>同样的页面外观无法告诉我们标题在哪一步出现。</strong> 第 05 章会回到这个问题。</p>
+<h2>断网测试能说明什么</h2>
+<p>回看 <strong>002 · 06:55–08:48</strong>。讲者用单机软件、在线游戏和云游戏说明本地计算与远端计算的分配。把“这个软件需不需要网”换成“这个动作需要哪里的数据或算力”，判断会更可靠。</p>
+<ul>
+<li><strong>读一条已经显示的通知</strong>。即使断开网络，当前页面上的字仍可能保留。重新打开能否读到，取决于是否有可用的本地副本。</li>
+<li><strong>获取老师刚改的教室号</strong>。如果更新还没有传到本地，断网时无论点击网页还是专用客户端，都无法凭空知道新值。</li>
+<li><strong>在浏览器中体验云游戏</strong>。远端可以承担复杂的画面计算，本地仍要采集操作、解码和显示。减少本机计算需求后，网络延迟就成了影响手感的因素之一。</li>
+</ul>
+<p>判断架构时把三个问题分开答。用户用什么进入？计算在哪里做？哪一份数据决定最后结果？</p>
+<h2>三分钟实验 · 同一行字来自哪里</h2>
+<p>视频 <strong>002 · 08:56–12:31</strong> 演示显示文件扩展名、创建 <code>test.html</code>，然后在 VS Code 中编辑保存。这里把示例换成一条班级通知。</p>
+<ol>
+<li>新建文件，确认完整名字是 <code>test.html</code>。如果编辑器自动加上 <code>.txt</code>，先改正扩展名。用 UTF-8 保存以下内容。</li>
+<li>用浏览器打开，观察标签页和正文分别来自哪一行。</li>
+<li>把编辑器里的 201 改成 302。先不保存就刷新，再保存并刷新。对比两次看到的号码。</li>
+</ol>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;今日通知&lt;/title&gt;
+&lt;h1&gt;周三复习会&lt;/h1&gt;
+&lt;p&gt;地点在 201 教室。&lt;/p&gt;
+&lt;/html&gt;
+</code></pre>
+<p><strong>预期结果</strong>　标签页显示“今日通知”，页面有大标题和一段正文。普通手动保存模式下，第一次刷新仍读到 201，第二次才读到 302。检查地址栏，如果以 <code>file:</code> 开头，这次读取的是本机文件。它能证明浏览器会解释 HTML，尚未验证服务器能把通知分发给别人。VS Code 负责编辑，浏览器负责显示，两者打开的是同一个文件。</p>
+<h2>同一个需求怎样分工</h2>
+<p>《介绍》04:36 及 003 结尾区分网页设计和 Web 开发。假设新增“只看未读通知”，设计者要交代筛选按钮、选中态、空列表的样子。前端把按钮做成可操作的控件，响应点击并显示结果。后端在需要跨设备同步时保存阅读记录、返回对应数据。运维负责让发布后的服务可以持续访问。小团队里同一个人可以兼任这些工作。</p>
+<p><strong>容易漏掉的一步</strong>　点一下按钮，如果数据已经全在页面里，浏览器可以直接筛选。如果页面只有前十条，单筛这十条就会漏掉别的未读通知。这时要把筛选条件传给能看到全部数据的一端。</p>
+<h2>闭卷自测</h2><a href="#quiz-2" class="quizlink">逐题练习并记录进度 →</a>
+<p>先合上前文，在纸上写出理由。只答缩写还不算掌握。</p>
+<ol>
+<li>浏览器也是客户端，为什么课程还单列 B/S？</li>
+<li>一个网站换了首页配色，我还看见旧颜色。能据此推断站点没发布成功吗？</li>
+<li>双击本地文件看到网页，能否证明同学也能访问？怎么验证？</li>
+<li>装在电脑上的聊天软件断网后看得到旧消息，发不出新消息，为什么？</li>
+</ol>
+<details>
+<summary>展开参考答案</summary>
+<ol>
+<li>区分通用浏览器入口和专用应用入口，可以讨论安装、升级、设备能力与分发成本。两者都可以向服务器请求数据。</li>
+<li>证据不足。已打开的页面和缓存都可能保留旧样式。先重新获取页面，再核对实际加载的样式文件版本及其生效规则。</li>
+<li>只能证明本机能读取文件。要验证共享访问，应让另一台有访问权限的设备通过站点地址读取同一条更新，并核对内容。</li>
+<li>旧消息可能已有本地副本，新消息需要经服务器送达。离线草稿和对方已收到是两种状态。</li>
+</ol>
+</details><div class="pager"><a href="#p1">← 逆向求职</a><a href="#p3">网页的三种分工 →</a></div></article><article id="p3" class="page" hidden><div class="eyebrow"><i></i> 第 03 章　/　网页的三种分工</div><h1>HTML、CSS 与 JavaScript 怎样配合</h1>
+<p><strong>学习目标</strong>　看到一张网页，能指出哪些信息属于文档结构，哪些属于样式，哪些需要程序处理。面对一个有外观却没反应的按钮，能沿着加载、事件、数据和页面更新逐步排查。</p>
+<h2>从同一张页面看三种分工</h2>
+<p>003 在 01:55 打开视频首页。先遮住配色和图片，试着画出搜索框、分类导航、登录入口和多张视频卡片。再挑一张卡片，从三个角度提问。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>要回答的问题</th>
+<th>主要工具</th>
+<th>放到视频卡片上</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有哪些内容，各自代表什么？</td>
+<td>HTML 标记语言</td>
+<td>封面是图片，标题可以是通往详情页的链接，多张卡片可以组成列表</td>
+</tr>
+<tr>
+<td>这些内容怎样排列和显示？</td>
+<td>CSS 层叠样式表</td>
+<td>封面比例、标题字号、卡片间距、每行列数</td>
+</tr>
+<tr>
+<td>用户操作后，哪些信息需要改变？</td>
+<td>JavaScript 编程语言</td>
+<td>点击收藏，处理操作结果，更新图标和数量</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>补充辨析</strong>　仅凭外观无法推断一个可点击区域用了什么标签。跳转到详情页可用带 <code>href</code> 的 <code>&lt;a&gt;</code>，执行清空操作宜用 <code>&lt;button&gt;</code>。浏览器本身就支持链接跳转、复选框勾选和普通表单提交。写脚本之前，先判断还缺哪一步行为。</p>
+<h3>读懂一小段 HTML</h3>
+<p>回看 <strong>003 02:41–04:16、06:23–07:18</strong>。讲者连续添加段落、点击链接，又修改浏览器标签页上的文字。试着预测下面两处标题会分别出现在哪里。</p>
+<pre><code class="language-html">&lt;head&gt;&lt;title&gt;复习计划&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;周五任务&lt;/h1&gt;
+  &lt;p&gt;先画结构，再给页面加样式。&lt;/p&gt;
+&lt;/body&gt;
+</code></pre>
+<p><code>title</code> 是文档标题，浏览器通常把它放在标签页上。<code>h1</code> 是正文中的一级标题，<code>p</code> 表示一个段落。即使把段落的字号调得和标题一样大，段落的语义也没有改变。</p>
+<h3>样式失效，先确认文件有没有读到</h3>
+<p>回看 <strong>003 10:31–12:18</strong>。把 <code>h1 { color: red; }</code> 写进 <code>&lt;style&gt;</code>，标题变红。把规则移到独立文件后，效果一度消失。暂停在 <strong>11:50</strong>，编辑器左侧的文件名是 <code>style.css</code>，而 HTML 里写的是 <code>styles.css</code>。多出来的一个字母就会让浏览器找错文件。</p>
+<p>按这个顺序排查，每一步都能排除一类原因。</p>
+<ol>
+<li><strong>文件</strong>　在开发者工具的网络面板刷新页面，检查样式表路径与加载结果。同目录下的文件若叫 <code>style.css</code>，引用就写成 <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;./style.css&quot;&gt;</code>。</li>
+<li><strong>选择器</strong>　检查目标元素。<code>h1</code> 匹配一级标题，<code>.card</code> 匹配具有 <code>card</code> 类名的元素。规则没有匹配到，改颜色也无效。</li>
+<li><strong>层叠</strong>　如果规则已匹配，检查样式面板里哪些声明被划掉，再看计算样式里的最终值。</li>
+</ol>
+<p><strong>003 12:28–13:02</strong> 还提到盒模型。给卡片加一条临时边框，文字与边框之间的留白可以调 <code>padding</code>，边框外侧可以调 <code>margin</code>，网格中相邻卡片的间距也可由父容器的 <code>gap</code> 控制。</p>
+<h2>按下按钮以后发生了什么</h2>
+<h3>猜数字，为什么示例能玩，复制到本地却没反应？</h3>
+<p>回看 <strong>003 15:44–17:43</strong>。MDN 示例记录了五次尝试，最后猜中 10。要复现一次提交，需要把几件事连起来。</p>
+<blockquote>
+<p>提交猜测 → 读取输入并转为数字 → 与本局目标比较 → 记录本次猜测 → 显示偏高、偏低或成功 → 决定是否结束本局</p>
+</blockquote>
+<p><strong>根据画面排查</strong>　17:14 的本地代码在文档头部直接查找后面的输入框，此时正文还没解析，可能取到 <code>null</code>。画面中的脚本也只展示了变量初始化和元素查询，缺少把提交事件接到比较逻辑上的步骤。复现时，把内联脚本移到控件之后，或给外部脚本加 <code>defer</code>。再在处理函数第一行打断点，确认点击确实会执行到这儿。</p>
+<h3>待办清单，勾选一条后总数为什么仍是 2？</h3>
+<p>回看 <strong>004 00:25–02:10</strong>。课堂项目包含 <code>index.html</code>、<code>style.css</code>、<code>script.js</code>。01:34 的画面里，第二条已有删除线，底部依然显示两条。01:43 清空后，数字才变为零。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>列表内容的变化</th>
+<th style="text-align:right">总数</th>
+<th style="text-align:right">未完成数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>添加两条</td>
+<td>两条都未完成</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>勾选第二条</td>
+<td>仅第二条的完成状态改变</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>清空</td>
+<td>移除全部条目</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>“未完成数”是为复习加的对照列。<strong>004 02:03</strong> 的代码展示了两条处理路径。切换完成状态时，脚本翻转其中一项的标记。清空时，脚本把列表换成空数组。接下来都调用本地保存和重新显示的函数。排查时可分别验证数据是否改变、页面是否更新、重新打开时能否恢复。</p>
+<p><strong>联系下一课</strong>　003 14:24–14:54 用登录举例。弹出登录框可以只在当前页面完成，账号验证还要由服务端处理。同理，待办清单即使能在当前浏览器恢复，也不能据此推断换设备后能同步。要验证同步，需要看请求、服务端结果和另一设备读取到的内容。</p>
+<h2>动手复现 · 做一份复习清单</h2>
+<p>下面是独立练习，保存为 UTF-8 编码的 <code>review.html</code> 后直接用浏览器打开。为了观察页面上即时发生的变化，这一版只保留当前页面的列表，刷新后会清空。</p>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;复习清单&lt;/title&gt;
+&lt;style&gt;
+  body { max-width: 32rem; margin: 3rem auto; padding: 0 1rem; }
+  li { margin: .6rem 0; }
+  input:checked + span { text-decoration: line-through; }
+&lt;/style&gt;
+&lt;h1&gt;今天复习什么？&lt;/h1&gt;
+&lt;form&gt;
+  &lt;label&gt;主题 &lt;input id=&quot;topic&quot; required&gt;&lt;/label&gt;
+  &lt;button&gt;添加&lt;/button&gt;
+&lt;/form&gt;
+&lt;ul&gt;&lt;/ul&gt;
+共 &lt;output&gt;0&lt;/output&gt; 项
+&lt;button id=&quot;clear&quot; type=&quot;button&quot;&gt;清空&lt;/button&gt;
+&lt;script&gt;
+  const field = document.querySelector(&quot;#topic&quot;);
+  const list = document.querySelector(&quot;ul&quot;);
+  const total = document.querySelector(&quot;output&quot;);
+  document.querySelector(&quot;form&quot;).addEventListener(&quot;submit&quot;, event =&gt; {
+    event.preventDefault();
+    const topic = field.value.trim();
+    if (!topic) return;
+    const row = document.createElement(&quot;li&quot;);
+    const label = document.createElement(&quot;label&quot;);
+    const box = document.createElement(&quot;input&quot;);
+    box.type = &quot;checkbox&quot;;
+    const name = document.createElement(&quot;span&quot;);
+    name.textContent = topic;
+    label.append(box, name);
+    row.append(label);
+    list.append(row);
+    total.value = list.childElementCount;
+    field.value = &quot;&quot;;
+    field.focus();
+  });
+  document.querySelector(&quot;#clear&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+    list.replaceChildren();
+    total.value = 0;
+  });
+&lt;/script&gt;
+&lt;/html&gt;
+</code></pre>
+<details class="lab"><summary>打开练习区 · 直接试试添加、勾选和清空</summary><iframe sandbox="allow-scripts allow-forms" title="复习清单练习区" style="width:100%;height:320px;border:0;display:block" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;复习清单&lt;/title&gt;
+&lt;style&gt;
+  body { max-width: 32rem; margin: 3rem auto; padding: 0 1rem; }
+  li { margin: .6rem 0; }
+  input:checked + span { text-decoration: line-through; }
+body{margin:1.25rem auto;font:16px/1.65 sans-serif;color:#19372e}h1{font-size:20px}form{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}button,input{font:inherit}input[type=text],#topic{width:9em;max-width:100%}button{border-radius:6px;padding:.25em .65em;background:#145c48;border:0;color:white;cursor:pointer}li{overflow-wrap:anywhere}&lt;/style&gt;
+&lt;h1&gt;今天复习什么？&lt;/h1&gt;
+&lt;form&gt;
+  &lt;label&gt;主题 &lt;input id=&quot;topic&quot; required&gt;&lt;/label&gt;
+  &lt;button&gt;添加&lt;/button&gt;
+&lt;/form&gt;
+&lt;ul&gt;&lt;/ul&gt;
+共 &lt;output&gt;0&lt;/output&gt; 项
+&lt;button id=&quot;clear&quot; type=&quot;button&quot;&gt;清空&lt;/button&gt;
+&lt;script&gt;
+  const field = document.querySelector(&quot;#topic&quot;);
+  const list = document.querySelector(&quot;ul&quot;);
+  const total = document.querySelector(&quot;output&quot;);
+  document.querySelector(&quot;form&quot;).addEventListener(&quot;submit&quot;, event =&gt; {
+    event.preventDefault();
+    const topic = field.value.trim();
+    if (!topic) return;
+    const row = document.createElement(&quot;li&quot;);
+    const label = document.createElement(&quot;label&quot;);
+    const box = document.createElement(&quot;input&quot;);
+    box.type = &quot;checkbox&quot;;
+    const name = document.createElement(&quot;span&quot;);
+    name.textContent = topic;
+    label.append(box, name);
+    row.append(label);
+    list.append(row);
+    total.value = list.childElementCount;
+    field.value = &quot;&quot;;
+    field.focus();
+  });
+  document.querySelector(&quot;#clear&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+    list.replaceChildren();
+    total.value = 0;
+  });
+&lt;/script&gt;
+&lt;/html&gt;
+"></iframe></details><p><strong>验收</strong>　输入“盒模型”后回车，再输入“表单提交”并点添加。勾选第二项，确认文字出现删除线、总数仍为 2。尝试只输入空格，确认没有新增空白条目。清空后总数应为 0。</p>
+<p><strong>读代码</strong>　浏览器把文档组织成一棵能由脚本读写的节点树，即 DOM。这里的 <code>append</code> 把新节点加到树中。<code>preventDefault()</code> 取消表单默认提交，让脚本在当前页更新列表。勾选后，浏览器改变复选框状态，CSS 的 <code>:checked + span</code> 选中紧跟在它后面的文字，所以这一步无需另写点击处理函数。</p>
+<p><strong>继续学习</strong>　004 02:22–04:51 介绍了复用已有功能的思路。画面中的 jQuery 是便于操作 DOM 和处理事件的 JavaScript 库，Tailwind CSS 用可组合的类来表达样式。学习工具时，可以拿这份清单作对照，找出它替你省下了哪些重复操作。</p>
+<h2>闭卷自测</h2><a href="#quiz-3" class="quizlink">逐题练习并记录进度 →</a>
+<ol>
+<li>想让浏览器标签页显示“本周计划”，正文显示“今日任务”，各改哪里？</li>
+<li>外链样式表能正常加载，标题仍没变红。接下来查哪两件事？</li>
+<li>猜数字的输入框能打字，点击提交却没有提示。怎样区分事件没触发和结果没显示？</li>
+<li>把练习里的 <code>span</code> 移到复选框前面，勾选后还会有删除线吗？为什么？</li>
+<li>如果把底部数字改为未完成数，添加、勾选、取消勾选、清空分别应怎样影响它？</li>
+</ol>
+<details>
+<summary>展开参考答案</summary>
+<ol>
+<li>标签页改 <code>title</code>，正文主标题改 <code>h1</code>。</li>
+<li>先看选择器是否匹配目标，再看声明是否被其他样式覆盖，核对最终计算值。</li>
+<li>在提交处理函数入口打断点。进不去就核对脚本加载、元素查询和事件绑定。能进去就逐步检查输入值、比较结果和写入提示区域的代码。</li>
+<li>不会。<code>+</code> 只选中紧随前一个元素的相邻兄弟元素。调换顺序后，复选框依然能勾选，原选择器已经匹配不到文字。</li>
+<li>新增未完成项加一，勾选减一，取消勾选加一，清空归零。也可以每次重新统计列表里未勾选的复选框，避免手动累加出错。</li>
+</ol>
+</details><div class="pager"><a href="#p2">← 浏览器与服务器</a><a href="#p4">前后端交互 →</a></div></article><article id="p4" class="page" hidden><div class="eyebrow"><i></i> 第 04 章　/　前后端交互</div><h1>从点击登录到看见数据</h1>
+<p><strong>学习目标</strong>　能用一张图讲清浏览器、后端程序和数据库各做了什么。拿到一条请求和一段响应，能判断应该从哪一层查起。</p>
+<h2>登录弹窗出现了，谁知道我是谁</h2>
+<p>回看 <strong>005 · 00:00–04:55</strong>。上一节的清单能添加、勾选、清空，浏览器自己就能完成这些动作。现在换个需求，用户在新设备上登录后要能看见自己的历史记录。只把原来的弹窗做得更好看，仍然拿不到另一台设备上的数据。</p>
+<p>把课堂的餐厅比喻换成一张可追问的表。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>发生的事</th>
+<th>去哪一层找证据</th>
+<th>它能说明什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>点登录，出现输入框</td>
+<td>浏览器中的页面与事件</td>
+<td>界面作出了响应</td>
+</tr>
+<tr>
+<td>提交后，网络面板多出一条记录</td>
+<td>浏览器发起的请求</td>
+<td>可以核对目标、方法和提交内容</td>
+</tr>
+<tr>
+<td>服务端核验后返回结果</td>
+<td>响应的状态与内容</td>
+<td>本次请求由服务端怎样处理</td>
+</tr>
+<tr>
+<td>继续请求本人的历史记录</td>
+<td>服务端识别当前用户，读取对应数据</td>
+<td>后续请求能否关联到同一个人</td>
+</tr>
+<tr>
+<td>页面列出最近看过的视频</td>
+<td>前端把数据映射到标题、封面等元素</td>
+<td>用户最终能看到什么</td>
+</tr>
+</tbody>
+</table></div>
+<p>一次登录后可能还有多次取数。显示“欢迎回来”的文案，只能证明这段文字出现了。要确认登录流程真的走通，可以接着看请求本人历史记录时得到了什么。</p>
+<h2>把“寄信”拆成可观察的部件</h2>
+<p><strong>005 · 13:33–18:16</strong> 用寄信说明往返。以下是为了练习虚构的地址，示意一次只取两条历史的请求。</p>
+<pre><code class="language-text">https://study.example/history?limit=2
+  │         │            │       └─ limit=2，约定最多取 2 条
+  │         │            └───────── 路径 /history
+  │         └────────────────────── 主机名 study.example
+  └──────────────────────────────── 方案，这里使用 HTTPS
+</code></pre>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>名词</th>
+<th>回答的问题</th>
+<th>这个例子里怎么辨认</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>URL</td>
+<td>目标资源在哪里？</td>
+<td>上面整串地址</td>
+</tr>
+<tr>
+<td>DNS 与 IP</td>
+<td>用主机名怎样找到可连接的地址？</td>
+<td>域名解析可给出一个或多个 IP。实际连到的也可能是站点入口</td>
+</tr>
+<tr>
+<td>HTTP</td>
+<td>请求和响应怎样表达？</td>
+<td>方法、目标、请求头及可选的请求体，响应带状态码、响应头和可选的内容</td>
+</tr>
+<tr>
+<td>Web API</td>
+<td>调用方和提供方约定了什么？</td>
+<td>例如调用 <code>GET /history</code>，<code>limit</code> 是上限，按最近观看时间排序，返回条目列表</td>
+</tr>
+<tr>
+<td>JSON</td>
+<td>数据用什么格式表示？</td>
+<td>用对象、数组、字符串和数字等组织响应内容</td>
+</tr>
+</tbody>
+</table></div>
+<p>课中板书上的数字用来示意多个地址，不能当成实际地址使用。一个域名可以对应多个 IP，地理位置只是分配流量时可能考虑的因素。<strong>API 是双方的约定，一次具体的 HTTP 请求是照约定办一次事。</strong></p>
+<h3>读一份响应，再画出页面</h3>
+<p><strong>005 · 18:20–20:37</strong> 先举了登录结果的例子，后用用户编号 123、余额 99 说明前端怎样把数字变成能读懂的界面。约定返回的数字 <code>1</code> 可以代表业务成功，它和 HTTP 状态码是两个层面的东西。</p>
+<p>把例子迁移到历史列表。以下请求行和响应节选是整理练习，省略了身份信息和大部分请求头。</p>
+<pre><code class="language-http">GET /history?limit=2 HTTP/1.1
+Host: study.example
+</code></pre>
+<pre><code class="language-http">HTTP/1.1 200 OK
+Content-Type: application/json
+
+{&quot;items&quot;:[{&quot;title&quot;:&quot;盒模型&quot;,&quot;seconds&quot;:84},{&quot;title&quot;:&quot;请求与响应&quot;,&quot;seconds&quot;:9}]}
+</code></pre>
+<p>读完先画两行，再看答案。这里约定 <code>seconds</code> 表示已观看的秒数。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>页面标题</th>
+<th style="text-align:right">观看进度</th>
+<th>数据怎样变成页面</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>盒模型</td>
+<td style="text-align:right">01:24</td>
+<td>84 秒拆成 1 分 24 秒</td>
+</tr>
+<tr>
+<td>请求与响应</td>
+<td style="text-align:right">00:09</td>
+<td>秒数不足两位，左侧补零</td>
+</tr>
+</tbody>
+</table></div>
+<p>假如响应里已有 <code>84</code>，界面却显示 <code>84:00</code>，先看字段单位和格式化函数。如果响应只有一条，别急着改循环。<code>limit=2</code> 规定的是上限，先确认该用户到底有多少记录。</p>
+<h2>后端的四个位置</h2>
+<p><strong>005 · 04:55–10:50</strong> 先列出语言和框架，再讨论数据。复习时从一个动作倒推，每个名词都要能落在其中一步。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>需要做的工作</th>
+<th>对应概念</th>
+<th>课堂中的例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>让程序运行并接收请求</td>
+<td>主机、运行环境、服务程序</td>
+<td>服务器上运行的应用</td>
+</tr>
+<tr>
+<td>写出选择、判断、排序等逻辑</td>
+<td>编程语言</td>
+<td>Java、Python、JavaScript、PHP、Go、Ruby</td>
+</tr>
+<tr>
+<td>组织路由、处理请求和生成响应</td>
+<td>框架</td>
+<td>Java 配 Spring Boot，Python 配 Django 或 Flask，Node.js 环境下可用 Express</td>
+</tr>
+<tr>
+<td>保存和读取数据</td>
+<td>数据库或数据存储</td>
+<td>MySQL、MongoDB、Redis</td>
+</tr>
+</tbody>
+</table></div>
+<p>Node.js 让 JavaScript 可以在浏览器外运行。看到 JavaScript 文件，先问它在哪里运行、调用了哪些能力，再判断负责前端还是后端。课中还列了 PHP 的 Laravel、Go 的 Gin、Ruby 的 Rails，可以按项目需要选择一套做练习。</p>
+<h3>用一份观看历史背下 CRUD</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>动作</th>
+<th>操作</th>
+<th>数据变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首次观看一条视频</td>
+<td>Create · 增</td>
+<td>写入一条用户与视频的观看记录</td>
+</tr>
+<tr>
+<td>打开历史列表</td>
+<td>Read · 查</td>
+<td>按用户筛选，按最近观看时间排序</td>
+</tr>
+<tr>
+<td>从第 9 秒继续看到第 84 秒</td>
+<td>Update · 改</td>
+<td>更新原记录的进度和观看时间</td>
+</tr>
+<tr>
+<td>从历史里移除一条</td>
+<td>Delete · 删</td>
+<td>删除这条观看记录，视频本身仍可存在</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里假设每个用户对同一视频只保留一条最新进度。若产品要保留每次观看事件，就可能每次追加记录。<strong>先说数据代表什么，再决定是新增还是更新。</strong></p>
+<p>课程把数据库粗分为关系型和非关系型。MySQL 中可以用表和键组织用户、视频及观看记录。MongoDB 可按文档组织数据，Redis 可按键快速读取数据，常用于缓存。不能把所有非关系型存储都理解成缓存，也不能从页面上有视频就推断视频文件一定存在关系表里。</p>
+<h2>本机能跑，别人怎样用</h2>
+<p><strong>005 · 10:51–13:33</strong> 从“应用写完了”追问到“用户怎样访问”。开发者在自己的电脑上跑通页面、应用和数据库后，还需要有人准备服务器环境、发布应用、配置访问入口、检查运行状态。课堂举了 Linux 和 Windows Server。这里说的运维是一组职责，可能由不同角色承担。</p>
+<p>把一次取数从头到尾画出来。先盖住右边两列，自己补上每一条箭头。</p>
+<pre><code class="language-text">浏览器                   后端应用                   数据存储
+  │ ── 请求观看历史 ───────→ │                         │
+  │                         │ ── 按当前用户查记录 ────→ │
+  │                         │ ←─ 返回记录 ───────────── │
+  │ ←─ 返回有序条目 ─────── │                         │
+  │ 将秒数换成分秒并展示     │                         │
+</code></pre>
+<p><strong>排查顺序</strong>　点击后没有请求，先确认这一步是否设计成需要请求，再看脚本和事件。已有请求却没有预期数据，核对目标、参数和响应。响应正确但显示错误，检查字段读取、格式转换和页面更新。返回完整 HTML 的情形见下一章。</p>
+<h2>闭卷自测</h2><a href="#quiz-4" class="quizlink">逐题练习并记录进度 →</a>
+<ol>
+<li>能打开登录框，能否证明登录服务正在正常工作？再找两项证据。</li>
+<li><code>GET /history?limit=2</code> 中，方法、路径、查询参数各是什么？为什么它还不能完整说明 API？</li>
+<li>已经有一条观看记录，又看了 20 秒。写入一定属于新增吗？</li>
+<li>响应为 <code>200</code> 且内容为 <code>{&quot;items&quot;:[]}</code>，与服务器没有响应有什么区别？界面如何处理？</li>
+<li>一个站点的图片能加载，历史列表却空白。如何区分取数失败和展示失败？</li>
+</ol>
+<details>
+<summary>展开参考答案</summary>
+<ol>
+<li>不能。先看提交请求是否得到符合约定的核验结果，再看后续能否取回该用户应当看到的数据。</li>
+<li>分别是 <code>GET</code>、<code>/history</code> 和 <code>limit=2</code>。还需约定身份条件、字段含义、排序、异常返回等。</li>
+<li>看记录的定义。每个用户与视频只存最新位置时更新原记录，按每次观看事件留痕时可新增。</li>
+<li>按本章约定，前者收到成功响应但结果为空，可以显示“还没有观看记录”。后者没有可供判断的结果，应给出失败或重试提示，不能宣称用户没有记录。</li>
+<li>单独检查历史请求。请求未发出、请求失败、成功但数据为空、数据正确但界面空白是不同情况。最后一种优先查前端读取和渲染。</li>
+</ol>
+</details><div class="pager"><a href="#p3">← 网页的三种分工</a><a href="#p5">单体架构 →</a></div></article><article id="p5" class="page" hidden><div class="eyebrow"><i></i> 第 05 章　/　单体架构</div><h1>单体架构与服务端渲染</h1>
+<p><strong>学习目标</strong>　能画出一张商品详情页的请求时序图，解释同一模板为什么会展示不同内容，并用直播模块的例子判断何时值得拆分部署。</p>
+<blockquote>
+<p><strong>回看</strong>　《Web 开发通识课》006《单体架构应用》，全长约 46 分 14 秒。下文时间码均以本集开头为起点。</p>
+</blockquote>
+<h2>先问两个问题</h2>
+<p><strong>03:30–06:50</strong>　讲师用博客、论坛和早期网店介绍单体架构（Monolithic Architecture）。想象一家卖课程的网店，页面模板负责排版，业务逻辑决定哪些课程可以展示，数据访问代码负责查出课程信息。这几部分可以各自分层、分文件，最后仍随同一个应用发布。</p>
+<p>读这类系统图时，先把两个问题分开。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>要问的问题</th>
+<th>本集网店的答案</th>
+<th>用什么证据判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>各项业务怎样上线？</td>
+<td>商品、账户等功能作为一个应用整体部署，所以是单体应用</td>
+<td>看发布流程，一个功能能否单独发布和回滚</td>
+</tr>
+<tr>
+<td>谁把数据填进页面？</td>
+<td>服务端执行模板，生成带有商品名的 HTML，称为服务端渲染（SSR）</td>
+<td>对照服务端模板，看文档响应中的正文标题 <code>&lt;h1&gt;</code>是否已填入商品名</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>推导</strong>　一个后端整体部署，完全可以只提供 JSON 接口，让浏览器用 JavaScript 生成商品列表。此时页面生成方式变了，后端仍可以是单体。把同一个应用部署到三台机器上，也只是多了几个运行实例。</p>
+<h2>一次请求怎样变成一张商品页</h2>
+<h3>认清 LAMP 和 WAMP 中的角色</h3>
+<p><strong>07:00–10:30、15:15–15:40、33:30–34:45</strong>　课中两套技术组合的区别在首字母。按本例记住每个字母承担的工作。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>组件</th>
+<th>在网店中负责什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L 或 W · Linux / Windows</td>
+<td>服务器上的操作系统，提供应用运行环境</td>
+</tr>
+<tr>
+<td>A · Apache HTTP Server</td>
+<td>接收 HTTP 请求，按配置处理静态资源或把动态请求交给相应程序，发回 HTTP 响应</td>
+</tr>
+<tr>
+<td>M · MySQL</td>
+<td>保存商品等数据，执行应用发来的查询并返回记录</td>
+</tr>
+<tr>
+<td>P · PHP</td>
+<td>在服务端执行应用逻辑，调用数据库，把结果填入模板</td>
+</tr>
+</tbody>
+</table></div>
+<p>“租了一台服务器”里的服务器指一台主机或虚拟机。“安装 Web 服务器”里的服务器指处理 Web 请求的软件。两者可以同时出现在同一句话中。</p>
+<h3>从搜索框过渡到商品编号</h3>
+<p><strong>10:30–13:15</strong>　搜索网页的演示可以用简化地址 <code>/search?q=Apache</code> 理解。<code>/search</code> 是路径，问号后的 <code>q=Apache</code> 传递关键词。搜索框里输入的词和地址栏里的参数由此联系起来。实际页面还可能带有其他参数，不能仅凭一串难读的字符就断定数据经过加密。</p>
+<p><strong>17:00–20:15</strong>　换成课中的数据结构课，假设商品编号为 <code>123</code>。这里已经知道要找哪一件商品，直接按编号取详情。下图补全了课程简图中应用和数据库之间的往返。</p>
+<div class="flow" aria-label="请求往返">
+<div><b>浏览器</b><span>GET /products?id=123</span></div>
+<div><b>Apache</b><span>接收请求，交给商品详情程序</span></div>
+<div><b>PHP 应用</b><span>请求编号 123 的商品记录</span></div>
+<div><b>MySQL</b><span>执行查询并返回记录</span></div>
+<div><b>PHP 应用</b><span>把课程名等数据填进 HTML 模板</span></div>
+<div><b>Apache</b><span>发回带有 HTML 的响应</span></div>
+<div><b>浏览器</b><span>解析文档、应用样式、显示页面</span></div>
+</div>
+<p>这里有两次容易混淆的“渲染”。服务器先把记录变成 HTML 文本，例如 <code>&lt;h1&gt;数据结构课&lt;/h1&gt;</code>。浏览器再解析文本、计算布局并绘制页面。JavaScript 可以继续实现轮播、点击等交互。正常配置下，浏览器收到的是生成结果，PHP 源代码留在服务器上。</p>
+<p><strong>换个条件试试</strong>　编号改成 <code>124</code>，模板结构可以沿用，查询结果和标题可能改变。若根本查不到记录，应用还需要决定怎样响应，例如返回 404 和提示页。这条分支是对课堂成功流程的补充。</p>
+<h2>同一模板，三种变化</h2>
+<p><strong>22:30–33:28</strong>　看 <code>index.php</code> 时，重点观察哪些位置留给数据、数据从哪里来。视频还提到 Java 生态中的 JSP，它也能在服务端根据数据生成页面。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>课堂例子</th>
+<th>模板中可以复用的部分</th>
+<th>随请求变化的部分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>频道主页（24:00）</td>
+<td>首页、视频等栏目和卡片排版</td>
+<td>频道名称、订阅数、该频道的视频列表</td>
+</tr>
+<tr>
+<td>账户余额（26:15）</td>
+<td>“余额”标签和数字的位置</td>
+<td>与当前登录用户对应的金额</td>
+</tr>
+<tr>
+<td>色块列表（31:15）</td>
+<td>一个色块的标签和样式规则</td>
+<td>色块数量、每块的背景颜色和文字</td>
+</tr>
+</tbody>
+</table></div>
+<p>余额例子说明了为什么不能把 <code>100.00</code> 直接写死在模板里。服务端先识别当前用户，再查找对应的记录，最后把金额填入页面。课中手写片段用于说明顺序，复习时把它当作伪代码。已经打开的页面若要显示新的余额，还需要刷新、再次请求数据或接收更新。</p>
+<h3>亲手推演第 11 个色块</h3>
+<p><strong>31:15–33:28</strong>　演示中的 PHP 脚本对 <code>$colors</code> 执行 <code>foreach</code> 循环，每轮通过 <code>echo</code> 输出一个色块的 HTML。原来有 10 种颜色，追加深灰色 <code>#222222</code> 后刷新，出现第 11 块。下面把原例缩成两种颜色，方便在纸上演算。</p>
+<pre><code class="language-text">颜色列表 ← [#e74c3c, #3498db]
+对列表里的每个颜色值：
+    输出一个 div，背景色和显示文字都取当前颜色值
+</code></pre>
+<p>浏览器收到的 HTML 片段可以写成这样。</p>
+<pre><code class="language-html">&lt;div style=&quot;background-color: #e74c3c&quot;&gt;#e74c3c&lt;/div&gt;
+&lt;div style=&quot;background-color: #3498db&quot;&gt;#3498db&lt;/div&gt;
+</code></pre>
+<p><strong>33:30–35:00</strong>　讲师接着设想从 MySQL 的 <code>colors</code> 表取数据。要把这个设想做完，需要执行查询、读出每条记录的颜色字段，并整理成循环所需的列表。只写出查询字符串还拿不到颜色。只要列表格式保持一致，生成色块的循环就能沿用。</p>
+<p>这个例子能检验你是否真正理解了“动态”。即使完全没有动画，服务端仍能按数据生成不同数量的元素。反过来，页面上有动画也不能证明它查询过数据库。</p>
+<h2>从小网店到直播平台</h2>
+<p><strong>35:15–37:15</strong>　几个人维护一个简单网站时，一个工程便于本地调试，模块之间可以直接调用函数。课程以 PHP 页面和 Java Web 应用打包成 WAR 为例，说明小团队只需维护一套应用的发布流程。</p>
+<p><strong>37:45–39:30</strong>　现在试着设计一个有视频、直播、漫画和投稿管理的平台。用户从首页进入直播间后，仍应保留登录身份。各模块既各有职责，也需要共享用户身份等信息。这个例子用于讨论设计取舍，仅看网站的导航栏无法判断它实际上部署了多少服务。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>回看</th>
+<th>平台遇到的具体问题</th>
+<th>追问</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>39:45–41:30</td>
+<td>模板和查询逻辑交织，改页面与改查询的人容易编辑同一段代码</td>
+<td>先把数据访问与模板拆成不同模块，能减少多少冲突？</td>
+</tr>
+<tr>
+<td>41:45–43:30</td>
+<td>只有直播要更新，整体构建、测试和发布仍可能牵动其他模块</td>
+<td>直播是否需要独立上线、回滚？</td>
+</tr>
+<tr>
+<td>44:00–44:20</td>
+<td>某个模块想换语言，其他模块依赖同一运行环境</td>
+<td>这次技术变更能带来什么可验证的收益？</td>
+</tr>
+<tr>
+<td>44:30–45:15</td>
+<td>头像上传或直播耗尽共享资源，其他请求也可能变慢</td>
+<td>哪些模块共享内存、连接或工作线程？</td>
+</tr>
+<tr>
+<td>45:15–45:45</td>
+<td>直播负载很高，整体加实例会连带复制低负载模块</td>
+<td>能否只给直播增加计算资源？</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>如何作答</strong>　先指出实际瓶颈，再提出改法。若只是频繁改到同一段代码，可以先在单体内部划分模块。若直播长期需要单独扩容和上线，再评估把它拆成独立服务。拆分后还要处理跨服务调用失败、身份传递和数据一致性，这些是方案带来的额外工作。</p>
+<p><strong>45:45–46:14</strong>　片尾引出前后端分离。它关心界面和服务端如何分工、按什么接口协作。微服务关心后端业务如何划分并独立部署。二者可以分别推进。课程对语言流行度和技术年代的评价属于讲师观点，选型仍应结合具体项目。</p>
+<h2>闭卷自测</h2><a href="#quiz-5" class="quizlink">逐题练习并记录进度 →</a>
+<ol>
+<li>一家网店能提供 JSON 接口，商品和订单共用一个发布包，在三台主机上运行。后端属于什么架构？依据是什么？</li>
+<li>遮住时序图，画出 <code>GET /products?id=123</code> 的来回路径。谁负责查商品，谁执行模板，谁把文字画到屏幕？</li>
+<li>假设色块模板对每个有效颜色输出一个元素，列表为空时会怎样？想在空列表时显示“暂无颜色”，该怎么改？</li>
+<li>颜色列表从数组改成 MySQL 查询后，页面仍只显示原来的十种颜色。你会按什么顺序排查？</li>
+<li>团队偶尔遇到代码冲突，直播和首页每月同时发布，资源负载相近。要不要立刻拆出直播服务？说出一项可能改变你判断的新证据。</li>
+</ol>
+<details>
+<summary>展开参考答案</summary>
+<ol>
+<li>按题设，商品和订单仍组成一个单体后端。发布包决定这里的部署边界，JSON 是响应格式，三台主机提供三个运行位置。</li>
+<li>浏览器 → Apache → PHP 应用 → MySQL，记录沿原路返回到应用。PHP 应用发起查询，MySQL 执行查询，PHP 执行模板得到 HTML，Apache 发回响应，浏览器负责绘制。</li>
+<li>循环执行零次，没有色块。要在空列表时显示提示，应在循环外判断列表是否为空，空时输出提示，否则再循环。</li>
+<li>先查数据库是否有新增记录，再核对应用实际查到的行数、字段和传给模板的列表，尤其检查旧数组是否覆盖了查询结果。最后检查文档响应里有几个色块。若响应已有新色块，再检查页面样式或脚本。</li>
+<li>目前优先分开模板与业务代码，明确模块职责。若直播在高峰期持续耗尽资源，而首页负载很低，就有理由评估独立扩容，并权衡拆分成本。</li>
+</ol>
+</details><div class="pager"><a href="#p4">← 前后端交互</a><a href="#p6">七天综合练习 →</a></div></article><article id="p6" class="page" hidden><div class="eyebrow"><i></i> 第 06 章　/　七天综合练习</div><h1>七天复习与综合练习</h1>
+<p><strong>学习目标</strong>　把一条岗位要求转成一项可复现的练习。七天后，能拿着自己的结果解释一次点击怎样改变数据，以及自己究竟完成了哪一部分。</p>
+<p>本章是配套练习。以视频 004 的待办清单为起点，引入 005 的数据往返和 006 的部署问题。可以只用纸笔画图，也可以运行第 03 章的网页。跨设备同步是设计题，示例网页仅演示当前页面内的操作。</p>
+<h2>七天怎么安排</h2>
+<p>每天先花 3 分钟合上笔记，写出昨天最难的一点，再开始当天内容。每次自测按“能独立答对并说明理由、需要提示、答错”三档记。后两档隔天重做。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>天</th>
+<th>重点</th>
+<th>交付给自己的结果</th>
+<th>做完怎样检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>01 · 逆向求职</td>
+<td>3 条同岗位、同招聘类型的样本</td>
+<td>能分出资格条件、必备能力、加分项，给每条标日期</td>
+</tr>
+<tr>
+<td>2</td>
+<td>02 · B/S</td>
+<td>一张网站加载图</td>
+<td>能解释本地文件打开成功为何无法证明别人也能访问</td>
+</tr>
+<tr>
+<td>3</td>
+<td>03 · 页面</td>
+<td>在复习清单里完成添加、勾选、清空</td>
+<td>能预测每步总数和未完成数，解释刷新后的结果</td>
+</tr>
+<tr>
+<td>4</td>
+<td>04 · 交互</td>
+<td>一份读取任务列表的接口约定</td>
+<td>能分清空列表、请求失败和展示出错</td>
+</tr>
+<tr>
+<td>5</td>
+<td>05 · 单体</td>
+<td>同一份任务数据的两张流程图</td>
+<td>能分别指出谁生成 HTML、哪些功能一起发布</td>
+</tr>
+<tr>
+<td>6</td>
+<td>综合练习</td>
+<td>五个验收场景和一段项目口述</td>
+<td>能指出哪一步实际跑过、哪一步只有设计</td>
+</tr>
+<tr>
+<td>7</td>
+<td>不翻笔记做 25 题</td>
+<td>错题清单和下周一个具体任务</td>
+<td>每个错误都能定位到一个时间码或练习步骤</td>
+</tr>
+</tbody>
+</table></div>
+<h2>从一条岗位要求开始</h2>
+<p>假设岗位希望候选人能独立完成列表页并联调接口。先写下你能证明的部分，再决定下一个练习。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>假设要求</th>
+<th>你可以出示的证据</th>
+<th>还不能由此证明的能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实现列表交互</td>
+<td>现场添加、完成、清空任务，解释事件和 DOM 变化</td>
+<td>后端已经保存</td>
+</tr>
+<tr>
+<td>处理接口状态</td>
+<td>画出加载中、成功、空列表、失败四种分支，再用模拟响应逐项测试</td>
+<td>已与真实服务联调</td>
+</tr>
+<tr>
+<td>解释端到端流程</td>
+<td>画出请求、业务判断、读写、返回、更新界面</td>
+<td>已经线上部署并服务用户</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>个人模板</strong>　把下面内容复制到自己的笔记，保留原始限定词，涉及个人求职进度的部分留在自己的副本里。</p>
+<pre><code class="language-text">岗位与招聘类型 ______        查看日期 ______     截止日 ______
+原始链接 ______              资格与待核对项 ______
+最常做的工作 ______          岗位原话中的限定词 ______
+目前能展示的结果 ______      尚缺的证据 ______
+本周只做这一件事 ______      用哪组输入验收 ______
+复测日期 ______              失败后先查哪一步 ______
+</code></pre>
+<h2>设计题 · 同一份清单，换电脑还能继续吗</h2>
+<p>小林在电脑甲添加“画出请求图”和“说明部署边界”，勾选第二项。同一账号在电脑乙重新读取清单，要看到两条任务，其中一条未完成。约定两台设备都联网，乙在甲收到保存成功后才读取。先自己画，再展开对照。</p>
+<details>
+<summary>参考设计 · 一次修改与一次读取</summary>
+<ol>
+<li>每条任务有稳定编号、所有者、标题和完成状态。即使两个标题相同，也要能用编号区分。甲先发两次 <code>POST /tasks</code> 分别添加任务，假设服务端返回编号 7 和 8，两条的初始状态均为 <code>done=false</code>。</li>
+<li>甲修改编号 8 的任务，提交 <code>PATCH /tasks/8</code> 和 <code>{&quot;done&quot;:true}</code>。后端根据当前登录身份找到有权修改的任务，写入后返回已保存的状态。重复提交同一个目标值，完成状态仍为真。</li>
+<li>乙重新请求 <code>GET /tasks</code>。服务端按当前用户读取记录，返回两条，编号 8 的 <code>done</code> 为真。浏览器可以用数组长度算总数，用未完成项数量算剩余数。</li>
+<li>如果甲只改了页面、未成功保存，应给出“未同步”或恢复原状态的提示。乙仍可能拿到旧值。不能用甲的勾选图标证明写入成功。</li>
+</ol>
+<p><strong>两种画法</strong>　方案一由服务端把两条任务套入 HTML 模板，乙收到已包含任务的页面。方案二由乙先加载页面，再取 JSON 生成列表。两种方案的任务和账号模块都可以作为一个后端应用一起部署。若要判断是否拆服务，还得看能否单独发布和回滚。</p>
+</details>
+<h3>用五个场景检查设计</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>预期</th>
+<th>不符合时先查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>两条中勾选第二条</td>
+<td>总数 2，未完成 1</td>
+<td>计数统计的是所有项还是未完成项</td>
+</tr>
+<tr>
+<td>输入两条同名任务，只改一条</td>
+<td>另一条不受影响</td>
+<td>是否错误地用标题代替编号</td>
+</tr>
+<tr>
+<td>甲已保存，乙重新读取</td>
+<td>两边的完成状态一致</td>
+<td>先核对甲的保存响应，再看乙取回的数据</td>
+</tr>
+<tr>
+<td>服务端返回空列表</td>
+<td>明确显示没有任务</td>
+<td>页面有无空状态，旧列表是否清理</td>
+</tr>
+<tr>
+<td>读取请求失败</td>
+<td>可以重试，不能把失败当成用户清空了列表</td>
+<td>错误分支有没有覆盖原有内容</td>
+</tr>
+</tbody>
+</table></div>
+<h2>练一遍面试追问</h2>
+<p><strong>第一问　你实际做过什么？</strong> 如果只完成第 03 章练习，可以说“我用原生表单添加复习任务，利用复选框状态改变文字样式，分别验证了勾选和清空对计数的影响。数据目前只在当前页面里。”只保留自己真正验证过的动作。</p>
+<p><strong>第二问　怎样证明数据真的保存了？</strong> 从写入响应、重新读取、另一设备看到一致结果三个角度回答。如果只画过方案，说清用什么输入、预期看到什么、还没验证哪一步。</p>
+<p><strong>第三问　为什么暂时放在一个应用里？</strong> 先交代团队、发布频率和负载假设，再给出改变选择的条件，例如任务提醒独立增长，需要单独扩容和回滚。不要靠技术名词数量证明复杂度。</p>
+<h2>复盘一条错题</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>题目</th>
+<th>当时为什么答错</th>
+<th>新证据</th>
+<th>下次换个条件再问</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>勾选后为什么总数不变</td>
+<td>把未完成数当成总数</td>
+<td>004 的 01:34 已有删除线但仍是两条</td>
+<td>若只显示未完成项，再勾选一条，可见数和总数各怎样变？</td>
+</tr>
+<tr>
+<td>待填</td>
+<td>待填</td>
+<td>待填</td>
+<td>待填</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>七天后的判断</strong>　如果能答出术语，却不能说出证据，下一轮就只做对应实验。如果能做出交互，却说不清服务端发生什么，拿一条真实或模拟的响应，逐字段解释它怎样出现在页面上。</p>
+<div class="pager"><a href="#p5">← 单体架构</a><a href="#quiz">开始闭卷自测 →</a></div></article>
+<section id="quiz" class="page" hidden>
+<div class="eyebrow"><i></i> 主动回忆　/　25 题</div>
+<h1>闭卷自测</h1>
+<p>先口述答案，再展开核对。把需要提示的题标为“再练”。</p>
+<div class="filter"><label>范围 <select id="filter">
+<option value="all">全部题目</option><option value="again">只看待复习</option><option value="unseen">只看未作答</option>
+<option value="1">01　逆向求职</option><option value="2">02　浏览器与服务器</option>
+<option value="3">03　网页的三种分工</option><option value="4">04　前后端交互</option><option value="5">05　单体架构</option>
+</select></label><button id="shuffle">打乱顺序</button></div>
+<div class="card" aria-live="polite">
+<div class="qmeta"><a id="qsource"></a><span id="position"></span></div>
+<h2 id="prompt"></h2>
+<button id="reveal" class="primary">查看答案</button>
+<div id="answerbox" hidden><div id="answer"></div><div class="actions"><button class="secondary" id="retry">再练</button><button class="primary" id="pass">已掌握　→</button></div></div>
+<a href="#quiz" class="primary" id="restart" hidden>练习全部题目</a>
+</div>
+<div id="stepper"><button id="prev">← 上一题</button><button id="next">下一题 →</button></div>
+<p class="quiet" id="hint"></p><button id="clear" class="quiet">清除本机自测进度</button>
+</section>
+<footer>逆向求职与 Web 开发　·　独立整理的学习笔记</footer>
+</main>
+</div>
+<script>const deck=[{"ch": 1, "idx": 1, "q": "一份 3–5 年经验的岗位列了十项技术，能直接拿来当实习准备清单吗？", "a": "按实习、校招和社招分别比较。不能直接照搬。优先选符合自己身份的同类岗位，提炼共性，再把资深要求放入长期计划。回看 <code>20:23<\/code>。"}, {"ch": 1, "idx": 2, "q": "把“React、Vue 等至少一种”和“至少一种，另需熟悉 Vue 生态”放在一起看。只会 React 分别满足哪一条？", "a": "前者允许选一种，需继续核对熟练度和原理要求。后者另列 Vue 生态，仅凭 React 经验不能证明已满足。回看 <code>22:06<\/code>、<code>30:08<\/code>。"}, {"ch": 1, "idx": 3, "q": "招聘卡片和岗位正文的学历要求不一致，下一步做什么？", "a": "记录冲突并查最新官方页面或向招聘方确认。资格暂时待定，技术要求仍可用于学习。回看 <code>21:21<\/code>。"}, {"ch": 1, "idx": 4, "q": "没有商业项目和性能数据，怎样写出一条能被追问的项目经历？", "a": "用真实课程设计或个人作品写清情境、个人任务、具体行动和可重现的结果。准备演示与失败用例。回看 <code>40:28<\/code>。"}, {"ch": 1, "idx": 5, "q": "搜索示例中，只防止旧响应覆盖列表就足够了吗？设计一个测试。", "a": "还要检查加载和错误状态。先发 A 再发 B，让 A 在 B 等待时失败。此时界面应继续等待 B，不应弹出 A 的错误或提前结束加载。对应本章 STAR 练习。"}, {"ch": 1, "idx": 6, "q": "两个岗位一个月薪高、一个更贴近目标方向，还要补问哪些信息？", "a": "区分固定与附条件收入，问清实际职责、指导机会和发展空间，加入地点与生活成本，再按个人优先级比较。回看 <code>50:29<\/code>。"}, {"ch": 2, "idx": 1, "q": "浏览器也是客户端，为什么课程还单列 B/S？", "a": "区分通用浏览器入口和专用应用入口，可以讨论安装、升级、设备能力与分发成本。两者都可以向服务器请求数据。"}, {"ch": 2, "idx": 2, "q": "一个网站换了首页配色，我还看见旧颜色。能据此推断站点没发布成功吗？", "a": "证据不足。已打开的页面和缓存都可能保留旧样式。先重新获取页面，再核对实际加载的样式文件版本及其生效规则。"}, {"ch": 2, "idx": 3, "q": "双击本地文件看到网页，能否证明同学也能访问？怎么验证？", "a": "只能证明本机能读取文件。要验证共享访问，应让另一台有访问权限的设备通过站点地址读取同一条更新，并核对内容。"}, {"ch": 2, "idx": 4, "q": "装在电脑上的聊天软件断网后看得到旧消息，发不出新消息，为什么？", "a": "旧消息可能已有本地副本，新消息需要经服务器送达。离线草稿和对方已收到是两种状态。"}, {"ch": 3, "idx": 1, "q": "想让浏览器标签页显示“本周计划”，正文显示“今日任务”，各改哪里？", "a": "标签页改 <code>title<\/code>，正文主标题改 <code>h1<\/code>。"}, {"ch": 3, "idx": 2, "q": "外链样式表能正常加载，标题仍没变红。接下来查哪两件事？", "a": "先看选择器是否匹配目标，再看声明是否被其他样式覆盖，核对最终计算值。"}, {"ch": 3, "idx": 3, "q": "猜数字的输入框能打字，点击提交却没有提示。怎样区分事件没触发和结果没显示？", "a": "在提交处理函数入口打断点。进不去就核对脚本加载、元素查询和事件绑定。能进去就逐步检查输入值、比较结果和写入提示区域的代码。"}, {"ch": 3, "idx": 4, "q": "把练习里的 <code>span<\/code> 移到复选框前面，勾选后还会有删除线吗？为什么？", "a": "不会。<code>+<\/code> 只选中紧随前一个元素的相邻兄弟元素。调换顺序后，复选框依然能勾选，原选择器已经匹配不到文字。"}, {"ch": 3, "idx": 5, "q": "如果把底部数字改为未完成数，添加、勾选、取消勾选、清空分别应怎样影响它？", "a": "新增未完成项加一，勾选减一，取消勾选加一，清空归零。也可以每次重新统计列表里未勾选的复选框，避免手动累加出错。"}, {"ch": 4, "idx": 1, "q": "能打开登录框，能否证明登录服务正在正常工作？再找两项证据。", "a": "不能。先看提交请求是否得到符合约定的核验结果，再看后续能否取回该用户应当看到的数据。"}, {"ch": 4, "idx": 2, "q": "<code>GET /history?limit=2<\/code> 中，方法、路径、查询参数各是什么？为什么它还不能完整说明 API？", "a": "分别是 <code>GET<\/code>、<code>/history<\/code> 和 <code>limit=2<\/code>。还需约定身份条件、字段含义、排序、异常返回等。"}, {"ch": 4, "idx": 3, "q": "已经有一条观看记录，又看了 20 秒。写入一定属于新增吗？", "a": "看记录的定义。每个用户与视频只存最新位置时更新原记录，按每次观看事件留痕时可新增。"}, {"ch": 4, "idx": 4, "q": "响应为 <code>200<\/code> 且内容为 <code>{&quot;items&quot;:[]}<\/code>，与服务器没有响应有什么区别？界面如何处理？", "a": "按本章约定，前者收到成功响应但结果为空，可以显示“还没有观看记录”。后者没有可供判断的结果，应给出失败或重试提示，不能宣称用户没有记录。"}, {"ch": 4, "idx": 5, "q": "一个站点的图片能加载，历史列表却空白。如何区分取数失败和展示失败？", "a": "单独检查历史请求。请求未发出、请求失败、成功但数据为空、数据正确但界面空白是不同情况。最后一种优先查前端读取和渲染。"}, {"ch": 5, "idx": 1, "q": "一家网店能提供 JSON 接口，商品和订单共用一个发布包，在三台主机上运行。后端属于什么架构？依据是什么？", "a": "按题设，商品和订单仍组成一个单体后端。发布包决定这里的部署边界，JSON 是响应格式，三台主机提供三个运行位置。"}, {"ch": 5, "idx": 2, "q": "遮住时序图，画出 <code>GET /products?id=123<\/code> 的来回路径。谁负责查商品，谁执行模板，谁把文字画到屏幕？", "a": "浏览器 → Apache → PHP 应用 → MySQL，记录沿原路返回到应用。PHP 应用发起查询，MySQL 执行查询，PHP 执行模板得到 HTML，Apache 发回响应，浏览器负责绘制。"}, {"ch": 5, "idx": 3, "q": "假设色块模板对每个有效颜色输出一个元素，列表为空时会怎样？想在空列表时显示“暂无颜色”，该怎么改？", "a": "循环执行零次，没有色块。要在空列表时显示提示，应在循环外判断列表是否为空，空时输出提示，否则再循环。"}, {"ch": 5, "idx": 4, "q": "颜色列表从数组改成 MySQL 查询后，页面仍只显示原来的十种颜色。你会按什么顺序排查？", "a": "先查数据库是否有新增记录，再核对应用实际查到的行数、字段和传给模板的列表，尤其检查旧数组是否覆盖了查询结果。最后检查文档响应里有几个色块。若响应已有新色块，再检查页面样式或脚本。"}, {"ch": 5, "idx": 5, "q": "团队偶尔遇到代码冲突，直播和首页每月同时发布，资源负载相近。要不要立刻拆出直播服务？说出一项可能改变你判断的新证据。", "a": "目前优先分开模板与业务代码，明确模块职责。若直播在高峰期持续耗尽资源，而首页负载很低，就有理由评估独立扩容，并权衡拆分成本。"}];
+'use strict';
+const el=id=>document.getElementById(id), all=q=>[...document.querySelectorAll(q)];
+for(const table of all('article table')){
+  const heads=[...table.querySelectorAll('thead th')].map(h=>h.textContent);
+  if(heads.length<3) continue;
+  table.classList.add('compact');
+  for(const row of table.tBodies[0].rows){
+    [...row.cells].forEach((cell,i)=>cell.dataset.label=heads[i]);
+  }
+}
+const key='career-web-review.progress.v1';
+const labels=all('nav a').map(a=>a.lastChild.textContent);
+const cards=deck.map((q,i)=>({...q,id:i}));
+let marks={},pool=[],index=0,scope='all',canStore=true;
+try{
+  const saved=JSON.parse(localStorage.getItem(key)||'{}');
+  for(const c of cards)if(['pass','again'].includes(saved?.[c.id]))marks[c.id]=saved[c.id];
+  localStorage.setItem(key,JSON.stringify(marks));
+}catch{canStore=false}
+function update(save=false){
+  if(save && canStore)try{localStorage.setItem(key,JSON.stringify(marks))}catch{canStore=false}
+  const n=Object.values(marks).filter(x=>x==='pass').length,wrong=Object.keys(marks).length-n;
+  el('passed').value=n;
+  el('smallcount').textContent=n+'/25';
+  el('mastered').textContent='掌握 '+n+'/25';
+  el('againcount').textContent='待复习 '+wrong;
+  el('hint').textContent='已掌握 '+n+' 题　·　待复习 '+wrong+' 题　·　未作答 '+(25-n-wrong)+' 题';
+  el('persistence').textContent=canStore?'进度保存在本机浏览器':'浏览器存储不可用，进度仅本次有效';
+  el('clear').hidden=!Object.keys(marks).length;
+}
+function quiz(scopeName){
+  scope=scopeName;
+  el('filter').value=scope;
+  pool=cards.filter(c=>scope==='all'||(scope==='again'&&marks[c.id]==='again')||(scope==='unseen'&&!marks[c.id])||String(c.ch)===scope);
+  index=0;
+  show();
+}
+function show(){
+  const c=pool[index];
+  el('reveal').hidden=!c;
+  el('answerbox').hidden=true;
+  el('answer').textContent='';
+  el('stepper').hidden=!c;
+  el('restart').hidden=!!c;
+  el('shuffle').disabled=pool.length<2;
+  el('prev').disabled=index<=0;
+  el('next').disabled=index>=pool.length-1;
+  if(!c){
+    el('qsource').textContent='返回总览';
+    el('qsource').href='#p0';
+    el('position').textContent='';
+    el('prompt').textContent=scope==='again'?'目前没有待复习题。':scope==='unseen'?'所有题目都已作答。':'本轮已结束。可以按需重练。';
+    return;
+  }
+  el('qsource').textContent='0'+c.ch+' · '+labels[c.ch]+'　↗';
+  el('qsource').href='#p'+c.ch;
+  el('position').textContent=({pass:'已掌握',again:'待复习'}[marks[c.id]]||'未作答')+'　'+(index+1)+' / '+pool.length;
+  el('prompt').innerHTML=c.q;
+}
+function grade(status){
+  if(!pool[index]||el('answerbox').hidden)return;
+  marks[pool[index].id]=status;
+  update(true);
+  if(scope==='unseen'||(scope==='again'&&status==='pass')){
+    pool.splice(index,1);
+    if(index>=pool.length)index=0;
+  }else if(scope==='again'){
+    const item=pool.splice(index,1)[0];
+    pool.push(item);
+    if(index>=pool.length)index=0;
+  }else index+=1;
+  show();
+  const next=el('reveal').hidden?el('restart'):el('reveal');
+  next.focus({preventScroll:true});
+  if(el('prompt').getBoundingClientRect().top<70)el('quiz').scrollIntoView();
+}
+el('reveal').onclick=()=>{
+  if(!pool[index])return;
+  el('answer').innerHTML=pool[index].a;
+  el('answerbox').hidden=false;
+  el('reveal').hidden=true;
+  el('retry').focus({preventScroll:true});
+};
+el('retry').onclick=()=>grade('again');
+el('pass').onclick=()=>grade('pass');
+el('next').onclick=()=>{if(index<pool.length-1){index++;show()}};
+el('prev').onclick=()=>{if(index>0){index--;show()}};
+el('shuffle').onclick=()=>{
+  for(let i=pool.length-1;i>0;i--){
+    let j=Math.floor(Math.random()*(i+1));
+    [pool[i],pool[j]]=[pool[j],pool[i]];
+  }
+  index=0;show()
+};
+el('clear').onclick=()=>{if(window.confirm('确定清除全部 25 题的自测记录吗？')){marks={};update(true);quiz(scope)}};
+el('filter').onchange=()=>{location.hash=el('filter').value==='all'?'quiz':'quiz-'+el('filter').value};
+function menu(open){
+  el('sidebar').classList.toggle('open',open);
+  el('mobile').setAttribute('aria-expanded',String(open));
+}
+el('mobile').onclick=()=>menu(!el('sidebar').classList.contains('open'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+function route(){
+  const hash=location.hash.slice(1);
+  const m=hash.match(/^quiz(?:-(again|unseen|[1-5]))?$/);
+  const target=m?'quiz':/^p[0-6]$/.test(hash)?hash:'p0';
+  for(const p of all('.page'))p.hidden=p.id!==target;
+  for(const a of all('nav a')){
+    if(a.dataset.target===target)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
+  }
+  menu(false);
+  if(m)quiz(m[1]||'all');
+  document.title=el(target).querySelector('h1').textContent+' · 复习手册';
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');
+  if(a&&a.hash===location.hash){e.preventDefault();route()}
+});
+let closed=[];
+window.addEventListener('beforeprint',()=>{closed=all('article details:not([open])');closed.forEach(d=>d.open=true)});
+window.addEventListener('afterprint',()=>{closed.forEach(d=>d.open=false)});
+el('print').onclick=()=>window.print();
+update();
+route();
+
+</script>
+</body>
+</html>
